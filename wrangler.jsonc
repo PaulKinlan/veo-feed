@@ -1,0 +1,53 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "veo-feed",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "veo-feed-db",
+      "database_id": "09cf3748-39f2-4bb6-9b5f-1aaed85d04a7",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "veo-feed-media"
+    }
+  ],
+  "services": [
+    {
+      "binding": "SCREENSHOT",
+      "service": "screenshot",
+      "entrypoint": "ScreenshotService"
+    },
+    {
+      "binding": "MARKDOWNIFY",
+      "service": "markdownify"
+    }
+  ],
+  "vars": {
+    "GEMINI_SUMMARY_MODEL": "gemini-3.8-flash",
+    "VEO_MODEL": "gemini-omni-1.2-flash"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  // Cutover active: Val Town crons disabled (script), Cloudflare Cron Triggers live
+  "triggers": {
+    "crons": ["* * * * *", "0 * * * *", "0 21 */2 * *"]
+  }
+}
