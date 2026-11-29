@@ -46,7 +46,7 @@
       "head_sampling_rate": 1
     }
   },
-  // Cutover active: Val Town crons disabled (script), Cloudflare Cron Triggers live
+  // Scheduled jobs: poll pending video ops (1m), clean stale jobs (1h), ingest HN top stories (every 2 days at 21:00 UTC)
   "triggers": {
     "crons": ["* * * * *", "0 * * * *", "0 21 */2 * *"]
   }
