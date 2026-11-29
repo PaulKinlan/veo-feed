@@ -115,6 +115,9 @@ videosRouter.post("/generate", requireAdmin, async (c) => {
 videosRouter.post("/:id/remix", requireAdmin, async (c) => {
   try {
     const id = c.req.param("id");
+    if (!id) {
+      return c.json({ error: "Missing video ID" }, 400);
+    }
     const original = await getVideo(c.env.DB, id);
     if (!original) {
       return c.json({ error: "Video not found" }, 404);
@@ -259,6 +262,9 @@ videosRouter.get("/:id", async (c) => {
 videosRouter.delete("/:id", requireAdmin, async (c) => {
   try {
     const id = c.req.param("id");
+    if (!id) {
+      return c.json({ error: "Missing video ID" }, 400);
+    }
     const deleted = await deleteVideo(c.env.DB, id);
     if (!deleted) {
       return c.json({ error: "Video not found" }, 404);
