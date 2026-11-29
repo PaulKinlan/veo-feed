@@ -1,4 +1,4 @@
-import { GoogleGenAI, type GenerateVideosOperation } from "@google/genai";
+import { GoogleGenAI, GenerateVideosOperation } from "@google/genai";
 import { DEFAULT_VIDEO_PROMPT } from "../../shared/utils.ts";
 import type { VideoData } from "../../shared/types.ts";
 import { createVideo, getConfig, updateVideo } from "../db/queries.ts";
@@ -440,9 +440,8 @@ export async function checkVeoOperationStatus(
 
   // Legacy Veo operation polling fallback (for veo-* models)
   const ai = createGenAIClient(env, deps.aiClient);
-  const op: GenerateVideosOperation = {
-    name: video.veoOperationId,
-  };
+  const op = new GenerateVideosOperation();
+  op.name = video.veoOperationId;
 
   const operation = await ai.operations.getVideosOperation({
     operation: op,
